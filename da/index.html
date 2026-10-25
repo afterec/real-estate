@@ -38,7 +38,7 @@
 <link rel="apple-touch-icon" href="/real-estate/img/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Inter:wght@300;400;500;600&family=Jost:wght@400;500&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#161618;
@@ -234,12 +234,16 @@
     section.slide:not(.capa)>*:not(.bgimg):not(.veil){opacity:1;transform:none;transition:none}
   }
   .capa .logo{width:min(280px,46vw);height:auto;display:block;margin:0 0 .9rem}
+  /* lettering "Real Estate": a geometria do logótipo (Jost), capitais grandes no início de cada palavra
+     e versaletes no resto, como o "afte" e o "REC" do logótipo */
   .capa h1{
-    font-family:var(--sans);font-weight:400;
-    font-size:clamp(.95rem,1.6vw,1.35rem);
-    letter-spacing:.58em;text-transform:uppercase;color:var(--ink);
-    margin-left:.15em;
+    font-family:'Jost',var(--sans);font-weight:400;
+    font-size:clamp(2.1rem,4.2vw,3.7rem);line-height:1;
+    letter-spacing:.035em;text-transform:none;color:var(--ink);
+    margin-left:-.04em;
   }
+  .capa h1 .vs{font-size:.76em;text-transform:uppercase;letter-spacing:.06em}
+  .capa h1 .esp{display:inline-block;width:.32em}
   .capa .rule{margin:2rem 0}
   /* ---------- split layout ---------- */
   /* section.slide (flex) tem especificidade maior que .split; este seletor garante o grid.
@@ -531,7 +535,7 @@
     <div class="veil"></div>
     <div class="content">
       <img class="logo" src="/real-estate/img/00-logo-branco.png" alt="AfteREC">
-      <h1>Real Estate</h1>
+      <h1 aria-label="Real Estate"><span aria-hidden="true">R<span class="vs">eal</span><span class="esp"></span>E<span class="vs">state</span></span></h1>
       <div class="rule"></div>
       <p class="sub">En audiovisuel produktionsservice <span class="subq">til luksusejendomme.</span></p>
     </div>
