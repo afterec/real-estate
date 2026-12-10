@@ -483,6 +483,15 @@
   .topctl .langsw{position:static}
   .topctl .langmenu{left:0;right:auto}
   @media(max-width:860px){.topctl{top:1.1rem;left:1.1rem}}
+  /* lista de espera dos conteúdos com IA (2026-12-09), ao lado do idioma */
+  a.iapill{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--ink);font-family:var(--sans);
+    background:rgba(10,10,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1px solid rgba(244,242,238,.16);border-radius:999px;padding:.4rem .8rem;
+    font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;transition:border-color .2s,color .2s}
+  a.iapill:hover{border-color:var(--red-soft);color:var(--red-soft)}
+  a.iapill i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(249,0,0,.7);animation:iarec 2.4s ease-in-out infinite}
+  @keyframes iarec{0%,100%{opacity:1}50%{opacity:.4}}
+  @media (prefers-reduced-motion:reduce){a.iapill i{animation:none}}
   html[lang="zh"] h2,html[lang="zh"] .step h4,html[lang="zh"] .hero .sub{font-family:'Noto Serif SC','Songti SC','SimSun',serif}
   .legalnav{margin-top:1.1rem;display:flex;align-items:center;justify-content:center;gap:.35rem .7rem;flex-wrap:wrap;font-size:.72rem;opacity:.72}
   .legalnav a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
@@ -528,6 +537,7 @@
       <button data-l="ar">العربية</button>
   </div>
   </div>
+  <a class="iapill" href="https://afterec.com/zh/real-estate/conteudos-ia" title="用人工智能打造房源内容：候补名单，2月1日上线"><i aria-hidden="true"></i>AI 内容</a>
 </div>
 <main id="deck">
 

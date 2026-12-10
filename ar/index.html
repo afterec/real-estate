@@ -483,6 +483,15 @@
   .topctl .langsw{position:static}
   .topctl .langmenu{left:0;right:auto}
   @media(max-width:860px){.topctl{top:1.1rem;left:1.1rem}}
+  /* lista de espera dos conteúdos com IA (2026-12-09), ao lado do idioma */
+  a.iapill{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;color:var(--ink);font-family:var(--sans);
+    background:rgba(10,10,11,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+    border:1px solid rgba(244,242,238,.16);border-radius:999px;padding:.4rem .8rem;
+    font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;transition:border-color .2s,color .2s}
+  a.iapill:hover{border-color:var(--red-soft);color:var(--red-soft)}
+  a.iapill i{width:6px;height:6px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(249,0,0,.7);animation:iarec 2.4s ease-in-out infinite}
+  @keyframes iarec{0%,100%{opacity:1}50%{opacity:.4}}
+  @media (prefers-reduced-motion:reduce){a.iapill i{animation:none}}
   /* ---------- ajustes árabe (layout LTR, texto RTL): sem letter-spacing + bullets RTL + seta invertida ---------- */
   html[lang="ar"] .kicker,html[lang="ar"] .num,html[lang="ar"] a.back,html[lang="ar"] .badge,html[lang="ar"] .btn,html[lang="ar"] .chip,html[lang="ar"] .menu-col h3,html[lang="ar"] .pk .tag,html[lang="ar"] a.homeback,html[lang="ar"] .langbtn,html[lang="ar"] .svcnav{letter-spacing:0}
   html[lang="ar"] .menu-col li a:after{content:'←'}
@@ -533,6 +542,7 @@
       <button data-l="ar" class="on">العربية</button>
     </div>
   </div>
+  <a class="iapill" href="https://afterec.com/ar/real-estate/conteudos-ia" title="محتوى عقاركم بالذكاء الاصطناعي: قائمة الانتظار، الإطلاق في 1 فبراير"><i aria-hidden="true"></i>محتوى بالذكاء الاصطناعي</a>
 </div>
 <main id="deck">
 

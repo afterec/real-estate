@@ -2,10 +2,38 @@
 <html lang="pt-PT">
 <head>
 <meta charset="UTF-8">
+<script>
+/* deteção de idioma: 1.ª visita sem preferência vai para a língua do navegador; a escolha manual ganha sempre */
+(function(){
+  try{
+    if(/bot|crawl|spider|slurp|preview|lighthouse/i.test(navigator.userAgent)) return;
+    var PAGE='/real-estate/conteudos-ia';
+    var stored=null; try{stored=localStorage.getItem('afterec_lang')}catch(e){}
+    var t=null, LNGS=['en','es','it','de','da','ja','zh','ar'];
+    if(stored){ if(LNGS.indexOf(stored)>=0) t=stored; }
+    else{
+      var l=((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();
+      for(var i=0;i<LNGS.length;i++){if(l.indexOf(LNGS[i])===0){t=LNGS[i];break}}
+      try{localStorage.setItem('afterec_lang', t||'pt')}catch(e){}
+    }
+    if(t) location.replace('/'+t+PAGE);
+  }catch(e){}
+})();
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Conteúdos com IA, lista de espera · AfteREC Real Estate</title>
 <meta name="description" content="Fotografias e planta do imóvel transformadas em vídeo e imagens com inteligência artificial, com o cuidado da AfteREC. Abre a 1 de fevereiro de 2027: inscreva-se na lista de espera.">
 <link rel="canonical" href="https://afterec.com/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="pt-PT" href="https://afterec.com/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="en" href="https://afterec.com/en/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="es" href="https://afterec.com/es/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="it" href="https://afterec.com/it/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="de" href="https://afterec.com/de/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="da" href="https://afterec.com/da/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="ja" href="https://afterec.com/ja/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="zh" href="https://afterec.com/zh/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="ar" href="https://afterec.com/ar/real-estate/conteudos-ia">
+<link rel="alternate" hreflang="x-default" href="https://afterec.com/real-estate/conteudos-ia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AfteREC">
 <meta property="og:url" content="https://afterec.com/real-estate/conteudos-ia">
