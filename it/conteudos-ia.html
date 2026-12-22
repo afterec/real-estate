@@ -260,9 +260,9 @@
     }
     if(!document.getElementById('e-ok').checked) return aviso('Per iscriversi, acconsenta alla conservazione di questi dati.', true);
     var btn = form.querySelector('button'); btn.disabled = true; aviso('Invio in corso…');
-    fetch('https://app.afterec.com/api/site/pedido', {
+    fetch('/api/site/pedido', {
       method: 'POST', mode: 'cors',
-      headers: { 'Content-Type': 'application/json', 'X-AfteREC-Site': 'f68a209d05de2e9530f4b7a9f1e87535' },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ tipo: 'lista_espera', servico: 'conteudos_ia', nome: nome, email: email, telefone: tel, website: v('e-web'), pagina: location.pathname })
     }).then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ if(!r.ok) throw new Error(j.erro || ('HTTP ' + r.status)); return j; }); })
       .then(function(j){
